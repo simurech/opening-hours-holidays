@@ -4,7 +4,7 @@ Tags: opening hours, business hours, local seo, schema, holidays
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,88 +101,5 @@ No, this plugin is free and self-contained. There are no paid upgrades or premiu
 
 == Changelog ==
 
-= 3.0.0 =
-* Changed: All shortcodes now use the `localhours` prefix to avoid conflicts with other plugins: `[localhours]`, `[localhours_today]`, `[localhours_holidays]`, `[localhours_compact]`, `[localhours_if_open]` and `[localhours_if_closed]`.
-* Removed: The previous shortcode names (`[opening_hours…]` and the German `[oeffnungszeiten…]` aliases), the legacy `tage` attribute and the settings migration from version 1.x.
-
-= 2.2.0 =
-* Changed: Renamed to "LocalHours – Business Hours & Local SEO Schema" (formerly "Opening Hours & Holidays"); new slug and text domain `localhours-business-hours-local-seo-schema`. Settings, shortcodes and the block are unchanged.
-* Changed: New icon and banner.
-
-= 2.1.1 =
-* Changed: Tested with WordPress 7.2.
-
-= 2.1.0 =
-* New: "Opening Hours" block for the block editor (all four views, live preview)
-* New: holidays and exceptions as date ranges (e.g. company holidays) and as yearly recurring entries
-* New: CSV import with preview (template: date + title) and CSV export of all entries
-* New: conditional content with `[opening_hours_if_open]` and `[opening_hours_if_closed]` (works with page caching)
-* New: "Opens soon / Closes soon" hint in the status badge (threshold configurable)
-* New: business type, address and telephone for the schema.org data, output on all pages or the front page only, hint when Yoast Local SEO or Rank Math Local SEO is active
-* The `status` attribute of `[opening_hours_compact]` and `[opening_hours_today]` now overrides the global "Open now" option in both directions
-
-= 2.0.5 =
-* Minimum PHP version lowered to 7.4 again (the plugin does not need newer PHP features); minimum WordPress version is now 6.6
-* Fix: a paragraph directly before a shortcode was hidden by the stylesheet
-* New: opening hours past midnight (e.g. 22:00 – 02:00) are supported, incl. the "Open now" status
-* New: times follow the site's time format (12/24 hours) and the weekly table starts on the configured first day of the week
-* The "Open now / Currently closed" badge now updates every minute without reloading the page
-* Incomplete time windows are detected, removed on save and reported; the settings page now shows the "Settings saved" notice
-* Times of closed days are kept when a day is switched off
-* Stylesheet is loaded in the page head when a shortcode is used in the content; script is loaded deferred
-* Hardened JSON output, typed settings registration, multisite-aware uninstall
-
-= 2.0.4 =
-* Minimum PHP version raised to 8.3 (older PHP versions no longer receive security fixes)
-
-= 2.0.3 =
-* Confirmed compatibility with WordPress 7.1
-
-= 2.0.2 =
-* Hardened JSON-LD output escaping to prevent script-tag breakout via the business name
-
-= 2.0.1 =
-* Release pipeline now builds and attaches a ready-to-submit plugin ZIP to each GitHub release
-* Added bundled LICENSE file (GPL-2.0-or-later)
-* Defensive fallback for design colors in case a stored value is invalid
-* Added index.php stub files to plugin subdirectories
-
-= 2.0.0 =
-* Plugin renamed to "Opening Hours & Holidays", ready for the WordPress.org plugin directory
-* Full internationalization; German translation bundled
-* New shortcode names (`opening_hours`, `opening_hours_today`, `opening_hours_holidays`, `opening_hours_compact`) — the previous German shortcodes keep working as aliases
-* New: optional schema.org LocalBusiness structured data (JSON-LD)
-* Holiday overlays in the weekly table are now applied client-side (correct with full-page caching)
-* Settings from version 1.x are migrated automatically
-* Stricter validation of dates, duplicate holiday entries are merged, entries more than 90 days in the past are cleaned up on save
-* Accessibility: table captions, row headers, status badge announced to screen readers
-* Uninstalling the plugin now removes all its options
-
-= 1.1.2 =
-* Fix: noscript fallback for the today shortcode
-
-= 1.1.1 =
-* Fix: no stale content with full-page caching enabled
-
-= 1.1.0 =
-* Today marker and status badge rendered via JavaScript (caching-compatible), business time zone used instead of the visitor's local time
-
-== Upgrade Notice ==
-
-= 3.0.0 =
-Shortcodes renamed: replace `[opening_hours…]` with `[localhours…]` (e.g. `[opening_hours_today]` becomes `[localhours_today]`). The block and all settings are unchanged.
-
-= 2.2.0 =
-New name and plugin folder. Settings, shortcodes and the block keep working; if you used the plugin under its old folder name, deactivate it and activate the new one.
-
-= 2.1.0 =
-New block, holiday date ranges and yearly entries, CSV import/export, conditional content and richer schema.org data. Existing settings and shortcodes keep working.
-
-= 2.0.5 =
-Runs on PHP 7.4+ again and requires WordPress 6.6+. Supports hours past midnight, the site's 12/24-hour time format and fixes a hidden paragraph before shortcodes.
-
-= 2.0.4 =
-Requires PHP 8.3 or higher. Sites on older PHP versions keep the current version until PHP is updated.
-
-= 2.0.0 =
-Major update: plugin renamed, English interface with bundled German translation, schema.org support. Your existing settings and shortcodes keep working.
+= 1.0.0 =
+* Initial release.

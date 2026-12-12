@@ -31,9 +31,6 @@ Plugin page with features, screenshots and FAQ: **[pulacha-labs.ch](https://pula
 > [!NOTE]
 > The WordPress.org submission is on its way. Until then, download the ZIP from [Releases](https://github.com/simurech/localhours/releases/latest).
 
-> [!TIP]
-> **Formerly "Opening Hours & Holidays"** (up to 2.1.1). Since 3.0.0 all shortcodes use the `localhours` prefix: replace `[opening_hours…]` with `[localhours…]`. The block and all settings are unchanged.
-
 ## Screenshots
 
 <table>
