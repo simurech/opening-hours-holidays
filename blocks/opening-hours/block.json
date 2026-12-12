@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
-    "name": "ohhol/opening-hours",
+    "name": "localhours/opening-hours",
     "version": "1.0.0",
     "title": "Opening Hours",
     "category": "widgets",
@@ -53,6 +53,6 @@
         }
     },
     "editorScript": "file:./index.js",
-    "style": "ohhol-frontend",
+    "style": "localhours-frontend",
     "render": "file:./render.php"
 }

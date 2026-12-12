@@ -2,128 +2,128 @@
  * LocalHours – admin styles.
  */
 
-.ohhol-hours-table .ohhol-time-input {
+.localhours-hours-table .localhours-time-input {
     width: 100px;
 }
 
-.ohhol-hours-table td {
+.localhours-hours-table td {
     vertical-align: middle;
 }
 
-.ohhol-hours-table .ohhol-col-day {
+.localhours-hours-table .localhours-col-day {
     width: 120px;
 }
 
-.ohhol-hours-table .ohhol-col-open {
+.localhours-hours-table .localhours-col-open {
     width: 60px;
 }
 
-.ohhol-hours-table .ohhol-hint {
+.localhours-hours-table .localhours-hint {
     margin-left: 10px;
 }
 
-.ohhol-holidays-table input[type="date"] {
+.localhours-holidays-table input[type="date"] {
     width: 130px;
 }
 
-.ohhol-holidays-table .ohhol-holiday-dates {
+.localhours-holidays-table .localhours-holiday-dates {
     white-space: nowrap;
 }
 
-.ohhol-holidays-table .ohhol-col-recurring {
+.localhours-holidays-table .localhours-col-recurring {
     width: 70px;
     text-align: center;
 }
 
-.ohhol-holidays-table .ohhol-time-input {
+.localhours-holidays-table .localhours-time-input {
     width: 105px;
 }
 
-.ohhol-holidays-table .ohhol-holiday-times {
+.localhours-holidays-table .localhours-holiday-times {
     white-space: nowrap;
 }
 
-.ohhol-holidays-table .ohhol-window-sep {
+.localhours-holidays-table .localhours-window-sep {
     margin: 0 5px;
 }
 
-.ohhol-holidays-table .ohhol-col-date {
+.localhours-holidays-table .localhours-col-date {
     width: 300px;
 }
 
-.ohhol-holidays-table .ohhol-col-status {
+.localhours-holidays-table .localhours-col-status {
     width: 130px;
 }
 
-.ohhol-holidays-table .ohhol-col-note {
+.localhours-holidays-table .localhours-col-note {
     width: 200px;
 }
 
-.ohhol-holidays-table .ohhol-col-remove {
+.localhours-holidays-table .localhours-col-remove {
     width: 50px;
 }
 
-.ohhol-holidays-table .ohhol-remove-row {
+.localhours-holidays-table .localhours-remove-row {
     color: #a00;
     font-weight: bold;
     padding: 0 8px;
 }
 
-.ohhol-holidays-table .ohhol-remove-row:hover {
+.localhours-holidays-table .localhours-remove-row:hover {
     background: #fbeaea;
     border-color: #d63638;
 }
 
-.ohhol-past {
+.localhours-past {
     opacity: 0.5;
 }
 
-.ohhol-section {
+.localhours-section {
     margin-top: 40px;
 }
 
-.ohhol-subsection {
+.localhours-subsection {
     margin-top: 30px;
 }
 
-.ohhol-doc-box {
+.localhours-doc-box {
     background: #fff;
     border: 1px solid #ccd0d4;
     padding: 20px;
     margin-bottom: 20px;
 }
 
-.ohhol-doc-box h3 {
+.localhours-doc-box h3 {
     margin-top: 25px;
 }
 
-.ohhol-doc-box h3:first-child {
+.localhours-doc-box h3:first-child {
     margin-top: 0;
 }
 
-.ohhol-doc-code {
+.localhours-doc-code {
     display: block;
     background: #f0f0f1;
     padding: 10px;
     margin: 10px 0;
 }
 
-.ohhol-doc-list {
+.localhours-doc-list {
     margin: 10px 0;
     padding-left: 20px;
     list-style: disc;
 }
 
-.ohhol-inactive {
+.localhours-inactive {
     opacity: 0.4;
 }
 
-.ohhol-time-input.ohhol-invalid {
+.localhours-time-input.localhours-invalid {
     border-color: #d63638;
     box-shadow: 0 0 0 1px #d63638;
 }
 
-.ohhol-next-day {
+.localhours-next-day {
     display: inline-block;
     margin-left: 4px;
     font-size: 11px;
@@ -132,11 +132,11 @@
     cursor: help;
 }
 
-.ohhol-schema-conflict {
+.localhours-schema-conflict {
     margin: 10px 0 0;
 }
 
-.ohhol-csv-box {
+.localhours-csv-box {
     background: #fff;
     border: 1px solid #c3c4c7;
     padding: 12px 20px 16px;
@@ -144,26 +144,26 @@
     max-width: 960px;
 }
 
-.ohhol-csv-box h3 {
+.localhours-csv-box h3 {
     margin-top: 8px;
 }
 
-.ohhol-csv-preview {
+.localhours-csv-preview {
     max-width: 960px;
     margin: 10px 0 14px;
 }
 
-.ohhol-csv-preview .ohhol-csv-skipped td {
+.localhours-csv-preview .localhours-csv-skipped td {
     color: #b32d2e;
 }
 
-.ohhol-holidays-table .ohhol-holiday-times {
+.localhours-holidays-table .localhours-holiday-times {
     white-space: nowrap;
 }
 
 /* Narrow screens: scroll the holiday table instead of squeezing the inputs. */
 @media screen and (max-width: 1280px) {
-    .ohhol-holidays-table {
+    .localhours-holidays-table {
         display: block;
         overflow-x: auto;
     }

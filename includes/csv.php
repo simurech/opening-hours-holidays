@@ -14,27 +14,27 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const OHHOL_CSV_MAX_BYTES = 1048576;
-const OHHOL_CSV_MAX_ROWS  = 1000;
+const LOCALHOURS_CSV_MAX_BYTES = 1048576;
+const LOCALHOURS_CSV_MAX_ROWS  = 1000;
 
 /**
  * URL of the settings page, optionally with the CSV section anchor.
  */
-function ohhol_settings_url(array $args = []): string {
-    return add_query_arg(array_merge(['page' => 'ohhol-settings'], $args), admin_url('admin.php')) . '#ohhol-csv';
+function localhours_settings_url(array $args = []): string {
+    return add_query_arg(array_merge(['page' => 'localhours-settings'], $args), admin_url('admin.php')) . '#localhours-csv';
 }
 
 /**
  * Transient key for per-user CSV data.
  */
-function ohhol_csv_transient(string $type): string {
-    return 'ohhol_csv_' . $type . '_' . get_current_user_id();
+function localhours_csv_transient(string $type): string {
+    return 'localhours_csv_' . $type . '_' . get_current_user_id();
 }
 
 /**
  * Abort unless the current user may manage the plugin.
  */
-function ohhol_csv_check_capability(): void {
+function localhours_csv_check_capability(): void {
     if (!current_user_can('manage_options')) {
         wp_die(esc_html__('Sorry, you are not allowed to do that.', 'localhours-business-hours-local-seo-schema'), 403);
     }
@@ -43,22 +43,22 @@ function ohhol_csv_check_capability(): void {
 /**
  * Date format used in CSV files (German-speaking sites get 25.12.2026).
  */
-function ohhol_csv_date_format(): string {
+function localhours_csv_date_format(): string {
     return strpos(get_locale(), 'de') === 0 ? 'd.m.Y' : 'Y-m-d';
 }
 
 /**
  * Format a Y-m-d date for CSV output.
  */
-function ohhol_csv_format_date(string $date): string {
+function localhours_csv_format_date(string $date): string {
     $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
-    return $dt ? $dt->format(ohhol_csv_date_format()) : $date;
+    return $dt ? $dt->format(localhours_csv_date_format()) : $date;
 }
 
 /**
  * Parse a date in one of the accepted formats; returns Y-m-d or ''.
  */
-function ohhol_csv_parse_date(string $value): string {
+function localhours_csv_parse_date(string $value): string {
     $value = trim($value);
     if (preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})$/', $value, $m)) {
         [$y, $mo, $d] = [(int) $m[1], (int) $m[2], (int) $m[3]];
@@ -76,10 +76,10 @@ function ohhol_csv_parse_date(string $value): string {
 /**
  * Parse a time like 9:00, 09.30 or 0930; returns HH:MM or ''.
  */
-function ohhol_csv_parse_time(string $value): string {
+function localhours_csv_parse_time(string $value): string {
     $value = trim($value);
     if (preg_match('/^(\d{1,2})[:.]?(\d{2})$/', $value, $m)) {
-        return ohhol_sanitize_time($m[1] . ':' . $m[2]);
+        return localhours_sanitize_time($m[1] . ':' . $m[2]);
     }
     return '';
 }
@@ -87,7 +87,7 @@ function ohhol_csv_parse_time(string $value): string {
 /**
  * Accepted words for status and yes/no columns (English + translated).
  */
-function ohhol_csv_words(): array {
+function localhours_csv_words(): array {
     return [
         'closed'   => ['closed', 'geschlossen', 'zu', strtolower(_x('closed', 'CSV status value', 'localhours-business-hours-local-seo-schema'))],
         'modified' => ['modified', 'modified hours', 'geändert', 'geaendert', 'angepasst', 'offen', 'open', strtolower(_x('modified', 'CSV status value', 'localhours-business-hours-local-seo-schema'))],
@@ -98,7 +98,7 @@ function ohhol_csv_words(): array {
 /**
  * Convert uploaded CSV content to UTF-8 (Excel often saves Windows-1252).
  */
-function ohhol_csv_to_utf8(string $content): string {
+function localhours_csv_to_utf8(string $content): string {
     if (strncmp($content, "\xEF\xBB\xBF", 3) === 0) {
         $content = substr($content, 3);
     }
@@ -123,8 +123,8 @@ function ohhol_csv_to_utf8(string $content): string {
  *
  * @return array{rows: array, skipped: array} Valid entries and skipped lines (line, content, reason).
  */
-function ohhol_parse_holiday_csv(string $content): array {
-    $content = str_replace(["\r\n", "\r"], "\n", ohhol_csv_to_utf8($content));
+function localhours_parse_holiday_csv(string $content): array {
+    $content = str_replace(["\r\n", "\r"], "\n", localhours_csv_to_utf8($content));
     $result  = ['rows' => [], 'skipped' => []];
 
     // Detect the delimiter from the first non-empty line.
@@ -145,11 +145,11 @@ function ohhol_parse_holiday_csv(string $content): array {
         }
     }
 
-    $words  = ohhol_csv_words();
+    $words  = localhours_csv_words();
     $cutoff = wp_date('Y-m-d', time() - 90 * DAY_IN_SECONDS);
     $line   = 0;
 
-    foreach (ohhol_csv_split_records($content) as $record) {
+    foreach (localhours_csv_split_records($content) as $record) {
         $line++;
         $cols = array_map(static function ($v) {
             return trim((string) $v);
@@ -158,12 +158,12 @@ function ohhol_parse_holiday_csv(string $content): array {
         if (implode('', $cols) === '') {
             continue;
         }
-        if (count($result['rows']) >= OHHOL_CSV_MAX_ROWS) {
+        if (count($result['rows']) >= LOCALHOURS_CSV_MAX_ROWS) {
             $result['skipped'][] = [$line, implode(' ', $cols), __('Too many rows (maximum 1000)', 'localhours-business-hours-local-seo-schema')];
             break;
         }
 
-        $date = ohhol_csv_parse_date($cols[0] ?? '');
+        $date = localhours_csv_parse_date($cols[0] ?? '');
         if ($date === '') {
             // A first line without a date is the header row.
             if ($line === 1) {
@@ -175,7 +175,7 @@ function ohhol_parse_holiday_csv(string $content): array {
 
         $date_end = '';
         if (($cols[2] ?? '') !== '') {
-            $date_end = ohhol_csv_parse_date($cols[2]);
+            $date_end = localhours_csv_parse_date($cols[2]);
             if ($date_end === '') {
                 $result['skipped'][] = [$line, implode(' ', $cols), __('Invalid "to" date in column C', 'localhours-business-hours-local-seo-schema')];
                 continue;
@@ -203,11 +203,11 @@ function ohhol_parse_holiday_csv(string $content): array {
         }
 
         $issue   = false;
-        $windows = ohhol_normalize_windows([
-            'open1'  => ohhol_csv_parse_time($cols[4] ?? ''),
-            'close1' => ohhol_csv_parse_time($cols[5] ?? ''),
-            'open2'  => ohhol_csv_parse_time($cols[6] ?? ''),
-            'close2' => ohhol_csv_parse_time($cols[7] ?? ''),
+        $windows = localhours_normalize_windows([
+            'open1'  => localhours_csv_parse_time($cols[4] ?? ''),
+            'close1' => localhours_csv_parse_time($cols[5] ?? ''),
+            'open2'  => localhours_csv_parse_time($cols[6] ?? ''),
+            'close2' => localhours_csv_parse_time($cols[7] ?? ''),
         ], $issue);
         if ($status === 'modified' && $windows['open1'] === '') {
             $result['skipped'][] = [$line, implode(' ', $cols), __('Status "modified" needs opening hours in columns E and F', 'localhours-business-hours-local-seo-schema')];
@@ -223,7 +223,7 @@ function ohhol_parse_holiday_csv(string $content): array {
             'recurring' => $recurring,
             'status'    => $status,
         ] + $windows + [
-            'note'      => sanitize_text_field($cols[1] ?? ''),
+            'note' => sanitize_text_field($cols[1] ?? ''),
         ];
     }
 
@@ -233,7 +233,7 @@ function ohhol_parse_holiday_csv(string $content): array {
 /**
  * Split CSV content into records (newlines inside quoted fields are kept).
  */
-function ohhol_csv_split_records(string $content): array {
+function localhours_csv_split_records(string $content): array {
     $records  = [];
     $current  = '';
     $in_quote = false;
@@ -260,7 +260,7 @@ function ohhol_csv_split_records(string $content): array {
 /**
  * Build one CSV line (semicolon-separated, RFC 4180 quoting).
  */
-function ohhol_csv_line(array $row): string {
+function localhours_csv_line(array $row): string {
     $cells = array_map(static function ($value) {
         $value = (string) $value;
         if (preg_match('/[;"\r\n]/', $value)) {
@@ -274,7 +274,7 @@ function ohhol_csv_line(array $row): string {
 /**
  * Send CSV rows as a download.
  */
-function ohhol_send_csv(string $filename, array $rows): void {
+function localhours_send_csv(string $filename, array $rows): void {
     nocache_headers();
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="' . sanitize_file_name($filename) . '"');
@@ -282,7 +282,7 @@ function ohhol_send_csv(string $filename, array $rows): void {
     // BOM so Excel opens UTF-8 correctly.
     $csv = "\xEF\xBB\xBF";
     foreach ($rows as $row) {
-        $csv .= ohhol_csv_line($row);
+        $csv .= localhours_csv_line($row);
     }
     echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV download (text/csv), not HTML; formula cells are neutralized.
     exit;
@@ -291,32 +291,32 @@ function ohhol_send_csv(string $filename, array $rows): void {
 /**
  * Neutralize values that spreadsheet apps would run as formulas.
  */
-function ohhol_csv_safe_cell(string $value): string {
+function localhours_csv_safe_cell(string $value): string {
     return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
 }
 
 /**
  * Download: template (columns A and B with examples).
  */
-function ohhol_handle_csv_template(): void {
-    ohhol_csv_check_capability();
-    check_admin_referer('ohhol_csv_template');
+function localhours_handle_csv_template(): void {
+    localhours_csv_check_capability();
+    check_admin_referer('localhours_csv_template');
     $year = (int) wp_date('Y') + 1;
-    ohhol_send_csv('localhours-business-hours-local-seo-schema-template.csv', [
+    localhours_send_csv('localhours-business-hours-local-seo-schema-template.csv', [
         [__('Date', 'localhours-business-hours-local-seo-schema'), _x('Title', 'CSV column', 'localhours-business-hours-local-seo-schema')],
-        [ohhol_csv_format_date($year . '-01-01'), __('New Year\'s Day', 'localhours-business-hours-local-seo-schema')],
-        [ohhol_csv_format_date($year . '-12-25'), __('Christmas Day', 'localhours-business-hours-local-seo-schema')],
-        [ohhol_csv_format_date($year . '-12-26'), __('Boxing Day', 'localhours-business-hours-local-seo-schema')],
+        [localhours_csv_format_date($year . '-01-01'), __('New Year\'s Day', 'localhours-business-hours-local-seo-schema')],
+        [localhours_csv_format_date($year . '-12-25'), __('Christmas Day', 'localhours-business-hours-local-seo-schema')],
+        [localhours_csv_format_date($year . '-12-26'), __('Boxing Day', 'localhours-business-hours-local-seo-schema')],
     ]);
 }
-add_action('admin_post_ohhol_csv_template', 'ohhol_handle_csv_template');
+add_action('admin_post_localhours_csv_template', 'localhours_handle_csv_template');
 
 /**
  * Download: export of all entries (all columns).
  */
-function ohhol_handle_csv_export(): void {
-    ohhol_csv_check_capability();
-    check_admin_referer('ohhol_csv_export');
+function localhours_handle_csv_export(): void {
+    localhours_csv_check_capability();
+    check_admin_referer('localhours_csv_export');
     $rows = [[
         __('Date', 'localhours-business-hours-local-seo-schema'),
         _x('Title', 'CSV column', 'localhours-business-hours-local-seo-schema'),
@@ -328,11 +328,11 @@ function ohhol_handle_csv_export(): void {
         __('To 2', 'localhours-business-hours-local-seo-schema'),
         __('Every year', 'localhours-business-hours-local-seo-schema'),
     ]];
-    foreach (ohhol_get_holidays() as $entry) {
+    foreach (localhours_get_holidays() as $entry) {
         $rows[] = [
-            ohhol_csv_format_date($entry['date']),
-            ohhol_csv_safe_cell($entry['note']),
-            $entry['date_end'] !== '' ? ohhol_csv_format_date($entry['date_end']) : '',
+            localhours_csv_format_date($entry['date']),
+            localhours_csv_safe_cell($entry['note']),
+            $entry['date_end'] !== '' ? localhours_csv_format_date($entry['date_end']) : '',
             $entry['status'] === 'modified'
                 ? _x('modified', 'CSV status value', 'localhours-business-hours-local-seo-schema')
                 : _x('closed', 'CSV status value', 'localhours-business-hours-local-seo-schema'),
@@ -343,24 +343,24 @@ function ohhol_handle_csv_export(): void {
             $entry['recurring'] ? _x('yes', 'CSV yes value', 'localhours-business-hours-local-seo-schema') : '',
         ];
     }
-    ohhol_send_csv('localhours-business-hours-local-seo-schema-' . wp_date('Y-m-d') . '.csv', $rows);
+    localhours_send_csv('localhours-business-hours-local-seo-schema-' . wp_date('Y-m-d') . '.csv', $rows);
 }
-add_action('admin_post_ohhol_csv_export', 'ohhol_handle_csv_export');
+add_action('admin_post_localhours_csv_export', 'localhours_handle_csv_export');
 
 /**
  * Upload: parse the file and keep the result for the preview.
  */
-function ohhol_handle_csv_preview(): void {
-    ohhol_csv_check_capability();
-    check_admin_referer('ohhol_csv_preview');
+function localhours_handle_csv_preview(): void {
+    localhours_csv_check_capability();
+    check_admin_referer('localhours_csv_preview');
 
     // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- validated below, content is parsed and sanitized field by field.
-    $file  = $_FILES['ohhol_csv_file'] ?? null;
+    $file  = $_FILES['localhours_csv_file'] ?? null;
     $error = '';
 
     if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
         $error = __('Please choose a CSV file to upload.', 'localhours-business-hours-local-seo-schema');
-    } elseif ((int) $file['size'] > OHHOL_CSV_MAX_BYTES) {
+    } elseif ((int) $file['size'] > LOCALHOURS_CSV_MAX_BYTES) {
         $error = __('The file is too large (maximum 1 MB).', 'localhours-business-hours-local-seo-schema');
     } elseif (!in_array(strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION)), ['csv', 'txt'], true)) {
         $error = __('Please upload a .csv file.', 'localhours-business-hours-local-seo-schema');
@@ -368,40 +368,40 @@ function ohhol_handle_csv_preview(): void {
 
     if ($error === '') {
         $content = (string) file_get_contents($file['tmp_name']); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local uploaded temp file.
-        $parsed  = ohhol_parse_holiday_csv($content);
+        $parsed  = localhours_parse_holiday_csv($content);
         if (!$parsed['rows'] && !$parsed['skipped']) {
             $error = __('The file does not contain any entries.', 'localhours-business-hours-local-seo-schema');
         } else {
-            set_transient(ohhol_csv_transient('preview'), $parsed, 30 * MINUTE_IN_SECONDS);
+            set_transient(localhours_csv_transient('preview'), $parsed, 30 * MINUTE_IN_SECONDS);
         }
     }
 
     if ($error !== '') {
-        set_transient(ohhol_csv_transient('notice'), ['error', $error], MINUTE_IN_SECONDS);
+        set_transient(localhours_csv_transient('notice'), ['error', $error], MINUTE_IN_SECONDS);
     }
-    wp_safe_redirect(ohhol_settings_url());
+    wp_safe_redirect(localhours_settings_url());
     exit;
 }
-add_action('admin_post_ohhol_csv_preview', 'ohhol_handle_csv_preview');
+add_action('admin_post_localhours_csv_preview', 'localhours_handle_csv_preview');
 
 /**
  * Confirm: merge the previewed entries into the saved holidays.
  */
-function ohhol_handle_csv_import(): void {
-    ohhol_csv_check_capability();
-    check_admin_referer('ohhol_csv_import');
-    $key    = ohhol_csv_transient('preview');
+function localhours_handle_csv_import(): void {
+    localhours_csv_check_capability();
+    check_admin_referer('localhours_csv_import');
+    $key    = localhours_csv_transient('preview');
     $parsed = get_transient($key);
     delete_transient($key);
 
     if (isset($_POST['cancel']) || !is_array($parsed) || empty($parsed['rows'])) {
-        wp_safe_redirect(ohhol_settings_url());
+        wp_safe_redirect(localhours_settings_url());
         exit;
     }
 
     $merged = [];
     if (empty($_POST['replace'])) {
-        foreach (ohhol_get_holidays() as $entry) {
+        foreach (localhours_get_holidays() as $entry) {
             $merged[$entry['date'] . '|' . (int) $entry['recurring']] = $entry;
         }
     }
@@ -409,32 +409,32 @@ function ohhol_handle_csv_import(): void {
         // Same start date: the imported entry replaces the existing one.
         $merged[$entry['date'] . '|' . (int) $entry['recurring']] = $entry;
     }
-    update_option('ohhol_holidays', array_values($merged));
+    update_option('localhours_holidays', array_values($merged));
 
     $count = count($parsed['rows']);
-    set_transient(ohhol_csv_transient('notice'), ['success', sprintf(
+    set_transient(localhours_csv_transient('notice'), ['success', sprintf(
         /* translators: %d: number of imported entries */
         _n('%d entry imported.', '%d entries imported.', $count, 'localhours-business-hours-local-seo-schema'),
         $count
     )], MINUTE_IN_SECONDS);
 
-    wp_safe_redirect(ohhol_settings_url());
+    wp_safe_redirect(localhours_settings_url());
     exit;
 }
-add_action('admin_post_ohhol_csv_import', 'ohhol_handle_csv_import');
+add_action('admin_post_localhours_csv_import', 'localhours_handle_csv_import');
 
 /**
  * Settings page section: import/export, preview and result notice.
  */
-function ohhol_render_csv_section(): void {
-    $notice = get_transient(ohhol_csv_transient('notice'));
+function localhours_render_csv_section(): void {
+    $notice = get_transient(localhours_csv_transient('notice'));
     if ($notice) {
-        delete_transient(ohhol_csv_transient('notice'));
+        delete_transient(localhours_csv_transient('notice'));
     }
-    $preview     = get_transient(ohhol_csv_transient('preview'));
+    $preview     = get_transient(localhours_csv_transient('preview'));
     $date_format = get_option('date_format');
     ?>
-    <div class="ohhol-csv-box" id="ohhol-csv">
+    <div class="localhours-csv-box" id="localhours-csv">
         <h2><?php esc_html_e('Import & export holidays (CSV)', 'localhours-business-hours-local-seo-schema'); ?></h2>
 
         <?php if (is_array($notice)): ?>
@@ -453,7 +453,7 @@ function ohhol_render_csv_section(): void {
                 );
                 ?>
             </p>
-            <table class="widefat striped ohhol-csv-preview">
+            <table class="widefat striped localhours-csv-preview">
                 <thead>
                     <tr>
                         <th><?php esc_html_e('Date', 'localhours-business-hours-local-seo-schema'); ?></th>
@@ -467,9 +467,9 @@ function ohhol_render_csv_section(): void {
                         <tr>
                             <td>
                                 <?php
-                                echo esc_html(ohhol_format_date($row['date'], $date_format));
+                                echo esc_html(localhours_format_date($row['date'], $date_format));
                                 if ($row['date_end'] !== '') {
-                                    echo ' – ' . esc_html(ohhol_format_date($row['date_end'], $date_format));
+                                    echo ' – ' . esc_html(localhours_format_date($row['date_end'], $date_format));
                                 }
                                 ?>
                             </td>
@@ -477,7 +477,7 @@ function ohhol_render_csv_section(): void {
                             <td>
                                 <?php
                                 echo $row['status'] === 'modified'
-                                    ? esc_html(ohhol_format_hours($row['open1'], $row['close1'], $row['open2'], $row['close2']))
+                                    ? esc_html(localhours_format_hours($row['open1'], $row['close1'], $row['open2'], $row['close2']))
                                     : esc_html__('Closed', 'localhours-business-hours-local-seo-schema');
                                 ?>
                             </td>
@@ -485,7 +485,7 @@ function ohhol_render_csv_section(): void {
                         </tr>
                     <?php endforeach; ?>
                     <?php foreach ($preview['skipped'] as $skip): ?>
-                        <tr class="ohhol-csv-skipped">
+                        <tr class="localhours-csv-skipped">
                             <td colspan="4">
                                 <?php
                                 printf(
@@ -502,8 +502,8 @@ function ohhol_render_csv_section(): void {
                 </tbody>
             </table>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                <input type="hidden" name="action" value="ohhol_csv_import">
-                <?php wp_nonce_field('ohhol_csv_import'); ?>
+                <input type="hidden" name="action" value="localhours_csv_import">
+                <?php wp_nonce_field('localhours_csv_import'); ?>
                 <p>
                     <label>
                         <input type="checkbox" name="replace" value="1">
@@ -522,15 +522,15 @@ function ohhol_render_csv_section(): void {
                 <?php esc_html_e('Import many dates at once, e.g. public holidays from a spreadsheet. Column A: date (25.12.2026 or 2026-12-25), column B: title. Every row is imported as "Closed". The export contains all fields and can be imported again.', 'localhours-business-hours-local-seo-schema'); ?>
             </p>
             <p>
-                <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=ohhol_csv_template'), 'ohhol_csv_template')); ?>"><?php esc_html_e('Download template', 'localhours-business-hours-local-seo-schema'); ?></a>
-                <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=ohhol_csv_export'), 'ohhol_csv_export')); ?>"><?php esc_html_e('Export entries', 'localhours-business-hours-local-seo-schema'); ?></a>
+                <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=localhours_csv_template'), 'localhours_csv_template')); ?>"><?php esc_html_e('Download template', 'localhours-business-hours-local-seo-schema'); ?></a>
+                <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=localhours_csv_export'), 'localhours_csv_export')); ?>"><?php esc_html_e('Export entries', 'localhours-business-hours-local-seo-schema'); ?></a>
             </p>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" enctype="multipart/form-data">
-                <input type="hidden" name="action" value="ohhol_csv_preview">
-                <?php wp_nonce_field('ohhol_csv_preview'); ?>
+                <input type="hidden" name="action" value="localhours_csv_preview">
+                <?php wp_nonce_field('localhours_csv_preview'); ?>
                 <p>
-                    <label for="ohhol-csv-file" class="screen-reader-text"><?php esc_html_e('CSV file', 'localhours-business-hours-local-seo-schema'); ?></label>
-                    <input type="file" id="ohhol-csv-file" name="ohhol_csv_file" accept=".csv,text/csv,.txt">
+                    <label for="localhours-csv-file" class="screen-reader-text"><?php esc_html_e('CSV file', 'localhours-business-hours-local-seo-schema'); ?></label>
+                    <input type="file" id="localhours-csv-file" name="localhours_csv_file" accept=".csv,text/csv,.txt">
                     <button type="submit" class="button"><?php esc_html_e('Upload and preview', 'localhours-business-hours-local-seo-schema'); ?></button>
                 </p>
             </form>

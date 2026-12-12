@@ -63,7 +63,7 @@ jobs:
       - name: Header, Konstante und Stable tag vergleichen
         run: |
           HEADER=$(grep -m1 '^ \* Version:' localhours-business-hours-local-seo-schema.php | sed 's/.*Version: *//')
-          CONSTANT=$(grep -m1 "define('OHHOL_VERSION'" localhours-business-hours-local-seo-schema.php | sed "s/.*'\([0-9.]*\)'.*/\1/")
+          CONSTANT=$(grep -m1 "define('LOCALHOURS_VERSION'" localhours-business-hours-local-seo-schema.php | sed "s/.*'\([0-9.]*\)'.*/\1/")
           STABLE=$(grep -m1 '^Stable tag:' readme.txt | sed 's/Stable tag: *//')
           echo "Header: $HEADER / Konstante: $CONSTANT / Stable tag: $STABLE"
           if [ "$HEADER" != "$CONSTANT" ] || [ "$HEADER" != "$STABLE" ]; then

@@ -41,10 +41,10 @@ All views are also available as the **Opening Hours** block.
 
 **Developers**
 
-* `ohhol_schema_data` — filter the schema.org array, e.g. to add geo coordinates or a logo
-* `ohhol_output_schema` — return false to skip the JSON-LD block on specific pages
-* `ohhol_schema_conflicts` — adjust the detection of other plugins that output LocalBusiness data
-* `ohhol_time_format` — change the PHP date format used to display times
+* `localhours_schema_data` — filter the schema.org array, e.g. to add geo coordinates or a logo
+* `localhours_output_schema` — return false to skip the JSON-LD block on specific pages
+* `localhours_schema_conflicts` — adjust the detection of other plugins that output LocalBusiness data
+* `localhours_time_format` — change the PHP date format used to display times
 
 == Installation ==
 

@@ -9,13 +9,13 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$ohhol_html = ohhol_render_block_view($attributes);
-if ($ohhol_html === '') {
+$localhours_html = localhours_render_block_view($attributes);
+if ($localhours_html === '') {
     return;
 }
 
 printf(
     '<div %s>%s</div>',
     get_block_wrapper_attributes(), // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by core.
-    $ohhol_html // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the shortcode renderers.
+    $localhours_html // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the shortcode renderers.
 );

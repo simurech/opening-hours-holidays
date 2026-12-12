@@ -105,13 +105,13 @@ Business type, address and phone are maintained in the settings. For everything 
 
 | Filter | Purpose |
 |---|---|
-| `ohhol_schema_data` | Adjust the schema.org array, e.g. add geo coordinates or a logo |
-| `ohhol_output_schema` | Return `false` to skip the JSON-LD on specific pages |
-| `ohhol_schema_conflicts` | Adjust the detection of other plugins that output LocalBusiness data |
-| `ohhol_time_format` | Change the PHP date format used to display times |
+| `localhours_schema_data` | Adjust the schema.org array, e.g. add geo coordinates or a logo |
+| `localhours_output_schema` | Return `false` to skip the JSON-LD on specific pages |
+| `localhours_schema_conflicts` | Adjust the detection of other plugins that output LocalBusiness data |
+| `localhours_time_format` | Change the PHP date format used to display times |
 
 ```php
-add_filter('ohhol_schema_data', function ($schema) {
+add_filter('localhours_schema_data', function ($schema) {
     $schema['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => 46.948, 'longitude' => 7.447];
     return $schema;
 });

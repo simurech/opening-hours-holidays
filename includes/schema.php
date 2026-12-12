@@ -10,38 +10,38 @@ if (!defined('ABSPATH')) {
 /**
  * Selectable schema.org business types (type => label).
  */
-function ohhol_get_schema_types(): array {
+function localhours_get_schema_types(): array {
     return [
-        'LocalBusiness'            => __('Local business (generic)', 'localhours-business-hours-local-seo-schema'),
-        'Store'                    => __('Store / shop', 'localhours-business-hours-local-seo-schema'),
-        'Restaurant'               => __('Restaurant', 'localhours-business-hours-local-seo-schema'),
-        'CafeOrCoffeeShop'         => __('Café', 'localhours-business-hours-local-seo-schema'),
-        'Bakery'                   => __('Bakery', 'localhours-business-hours-local-seo-schema'),
-        'BarOrPub'                 => __('Bar / pub', 'localhours-business-hours-local-seo-schema'),
-        'FoodEstablishment'        => __('Food establishment (other)', 'localhours-business-hours-local-seo-schema'),
-        'HairSalon'                => __('Hair salon', 'localhours-business-hours-local-seo-schema'),
-        'BeautySalon'              => __('Beauty salon', 'localhours-business-hours-local-seo-schema'),
-        'HealthAndBeautyBusiness'  => __('Health & beauty business', 'localhours-business-hours-local-seo-schema'),
-        'MedicalBusiness'          => __('Medical practice', 'localhours-business-hours-local-seo-schema'),
-        'Dentist'                  => __('Dentist', 'localhours-business-hours-local-seo-schema'),
-        'Pharmacy'                 => __('Pharmacy', 'localhours-business-hours-local-seo-schema'),
-        'AutoRepair'               => __('Car repair / garage', 'localhours-business-hours-local-seo-schema'),
+        'LocalBusiness'               => __('Local business (generic)', 'localhours-business-hours-local-seo-schema'),
+        'Store'                       => __('Store / shop', 'localhours-business-hours-local-seo-schema'),
+        'Restaurant'                  => __('Restaurant', 'localhours-business-hours-local-seo-schema'),
+        'CafeOrCoffeeShop'            => __('Café', 'localhours-business-hours-local-seo-schema'),
+        'Bakery'                      => __('Bakery', 'localhours-business-hours-local-seo-schema'),
+        'BarOrPub'                    => __('Bar / pub', 'localhours-business-hours-local-seo-schema'),
+        'FoodEstablishment'           => __('Food establishment (other)', 'localhours-business-hours-local-seo-schema'),
+        'HairSalon'                   => __('Hair salon', 'localhours-business-hours-local-seo-schema'),
+        'BeautySalon'                 => __('Beauty salon', 'localhours-business-hours-local-seo-schema'),
+        'HealthAndBeautyBusiness'     => __('Health & beauty business', 'localhours-business-hours-local-seo-schema'),
+        'MedicalBusiness'             => __('Medical practice', 'localhours-business-hours-local-seo-schema'),
+        'Dentist'                     => __('Dentist', 'localhours-business-hours-local-seo-schema'),
+        'Pharmacy'                    => __('Pharmacy', 'localhours-business-hours-local-seo-schema'),
+        'AutoRepair'                  => __('Car repair / garage', 'localhours-business-hours-local-seo-schema'),
         'HomeAndConstructionBusiness' => __('Trades & construction', 'localhours-business-hours-local-seo-schema'),
-        'ProfessionalService'      => __('Professional service', 'localhours-business-hours-local-seo-schema'),
-        'LegalService'             => __('Legal service', 'localhours-business-hours-local-seo-schema'),
-        'FinancialService'         => __('Financial service', 'localhours-business-hours-local-seo-schema'),
-        'RealEstateAgent'          => __('Real estate agent', 'localhours-business-hours-local-seo-schema'),
-        'SportsActivityLocation'   => __('Sports / fitness', 'localhours-business-hours-local-seo-schema'),
-        'LodgingBusiness'          => __('Hotel / lodging', 'localhours-business-hours-local-seo-schema'),
-        'Library'                  => __('Library', 'localhours-business-hours-local-seo-schema'),
-        'GovernmentOffice'         => __('Government office', 'localhours-business-hours-local-seo-schema'),
+        'ProfessionalService'         => __('Professional service', 'localhours-business-hours-local-seo-schema'),
+        'LegalService'                => __('Legal service', 'localhours-business-hours-local-seo-schema'),
+        'FinancialService'            => __('Financial service', 'localhours-business-hours-local-seo-schema'),
+        'RealEstateAgent'             => __('Real estate agent', 'localhours-business-hours-local-seo-schema'),
+        'SportsActivityLocation'      => __('Sports / fitness', 'localhours-business-hours-local-seo-schema'),
+        'LodgingBusiness'             => __('Hotel / lodging', 'localhours-business-hours-local-seo-schema'),
+        'Library'                     => __('Library', 'localhours-business-hours-local-seo-schema'),
+        'GovernmentOffice'            => __('Government office', 'localhours-business-hours-local-seo-schema'),
     ];
 }
 
 /**
  * Active plugins that output their own LocalBusiness data (name => true).
  */
-function ohhol_get_schema_conflicts(): array {
+function localhours_get_schema_conflicts(): array {
     $conflicts = [];
     if (defined('WPSEO_LOCAL_VERSION') || class_exists('WPSEO_Local_Core')) {
         $conflicts[] = 'Yoast Local SEO';
@@ -54,19 +54,19 @@ function ohhol_get_schema_conflicts(): array {
      *
      * @param string[] $conflicts Plugin names.
      */
-    return (array) apply_filters('ohhol_schema_conflicts', $conflicts);
+    return (array) apply_filters('localhours_schema_conflicts', $conflicts);
 }
 
 /**
  * Admin hint when another plugin already outputs LocalBusiness data.
  */
-function ohhol_render_schema_conflict_notice(): void {
-    $conflicts = ohhol_get_schema_conflicts();
+function localhours_render_schema_conflict_notice(): void {
+    $conflicts = localhours_get_schema_conflicts();
     if (!$conflicts) {
         return;
     }
     ?>
-    <div class="notice notice-warning inline ohhol-schema-conflict">
+    <div class="notice notice-warning inline localhours-schema-conflict">
         <p>
             <?php
             printf(
@@ -83,16 +83,16 @@ function ohhol_render_schema_conflict_notice(): void {
 /**
  * Build the LocalBusiness schema array.
  */
-function ohhol_get_schema_data(): array {
-    $options = ohhol_get_options();
+function localhours_get_schema_data(): array {
+    $options = localhours_get_options();
 
     // Regular hours: one spec per identical time window, days grouped.
     $windows_by_day = [];
-    foreach (ohhol_get_hours() as $key => $day) {
+    foreach (localhours_get_hours() as $key => $day) {
         if (empty($day['open'])) {
             continue;
         }
-        foreach (ohhol_get_windows($day) as $window) {
+        foreach (localhours_get_windows($day) as $window) {
             $windows_by_day[$window[0] . '|' . $window[1]][] = ucfirst($key);
         }
     }
@@ -100,7 +100,7 @@ function ohhol_get_schema_data(): array {
     $specs = [];
     foreach ($windows_by_day as $window => $days) {
         list($opens, $closes) = explode('|', $window);
-        $specs[] = [
+        $specs[]              = [
             '@type'     => 'OpeningHoursSpecification',
             'dayOfWeek' => $days,
             'opens'     => $opens,
@@ -109,11 +109,11 @@ function ohhol_get_schema_data(): array {
     }
 
     // Holiday exceptions for the next 90 days.
-    $today    = ohhol_today();
+    $today    = localhours_today();
     $specials = [];
-    foreach (ohhol_get_holiday_occurrences($today, ohhol_add_days($today, 90)) as $occ) {
+    foreach (localhours_get_holiday_occurrences($today, localhours_add_days($today, 90)) as $occ) {
         $entry   = $occ['entry'];
-        $windows = $entry['status'] === 'modified' ? ohhol_get_windows($entry) : [];
+        $windows = $entry['status'] === 'modified' ? localhours_get_windows($entry) : [];
         if (!$windows) {
             // "00:00 – 00:00" is the documented way to mark a day as closed.
             $windows = [['00:00', '00:00']];
@@ -161,14 +161,14 @@ function ohhol_get_schema_data(): array {
      *
      * @param array $schema The schema.org data.
      */
-    return (array) apply_filters('ohhol_schema_data', $schema);
+    return (array) apply_filters('localhours_schema_data', $schema);
 }
 
 /**
  * Print LocalBusiness JSON-LD with opening hours in the site head.
  */
-function ohhol_output_schema(): void {
-    $options = ohhol_get_options();
+function localhours_output_schema(): void {
+    $options = localhours_get_options();
     $enabled = !empty($options['schema_enabled'])
         && ($options['schema_scope'] !== 'front' || is_front_page());
 
@@ -177,11 +177,11 @@ function ohhol_output_schema(): void {
      *
      * @param bool $enabled Whether to output the schema.
      */
-    if (!apply_filters('ohhol_output_schema', $enabled)) {
+    if (!apply_filters('localhours_output_schema', $enabled)) {
         return;
     }
 
     // Slashes stay escaped and <, >, & are hex-encoded, so no value can close the script tag.
-    echo '<script type="application/ld+json">' . wp_json_encode(ohhol_get_schema_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+    echo '<script type="application/ld+json">' . wp_json_encode(localhours_get_schema_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
-add_action('wp_head', 'ohhol_output_schema');
+add_action('wp_head', 'localhours_output_schema');

@@ -8,7 +8,7 @@
 (function () {
     'use strict';
 
-    const data = (typeof window.ohholData !== 'undefined') ? window.ohholData : {};
+    const data = (typeof window.localhoursData !== 'undefined') ? window.localhoursData : {};
     const i18n = data.i18n || {};
     const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
@@ -122,22 +122,22 @@
             el.appendChild(document.createTextNode(hoursText));
         } else {
             const closed = document.createElement('span');
-            closed.className = 'ohhol-closed';
+            closed.className = 'localhours-closed';
             closed.textContent = i18n.closed || 'Closed';
             el.appendChild(closed);
         }
         if (note) {
             el.appendChild(document.createTextNode(' '));
             const noteEl = document.createElement('span');
-            noteEl.className = 'ohhol-note-inline';
+            noteEl.className = 'localhours-note-inline';
             noteEl.textContent = '(' + note + ')';
             el.appendChild(noteEl);
         }
     }
 
     function renderWeek(now) {
-        document.querySelectorAll('.ohhol-week-table tr[data-day]').forEach(row => {
-            const cell = row.querySelector('.ohhol-day-hours');
+        document.querySelectorAll('.localhours-week-table tr[data-day]').forEach(row => {
+            const cell = row.querySelector('.localhours-day-hours');
             if (!cell) return;
 
             // Reset to the server-rendered state.
@@ -145,18 +145,18 @@
                 originalCells.set(cell, Array.from(cell.childNodes).map(n => n.cloneNode(true)));
             }
             cell.replaceChildren(...originalCells.get(cell).map(n => n.cloneNode(true)));
-            row.classList.remove('ohhol-today-row', 'ohhol-has-holiday');
+            row.classList.remove('localhours-today-row', 'localhours-has-holiday');
             row.removeAttribute('aria-current');
-            row.querySelectorAll('.ohhol-today-marker').forEach(m => m.remove());
+            row.querySelectorAll('.localhours-today-marker').forEach(m => m.remove());
 
             // Today marker.
             if (row.dataset.day === now.dayKey) {
-                row.classList.add('ohhol-today-row');
+                row.classList.add('localhours-today-row');
                 row.setAttribute('aria-current', 'date');
-                const dayName = row.querySelector('.ohhol-day-name');
+                const dayName = row.querySelector('.localhours-day-name');
                 if (dayName) {
                     const marker = document.createElement('span');
-                    marker.className = 'ohhol-today-marker';
+                    marker.className = 'localhours-today-marker';
                     marker.textContent = i18n.today || 'Today';
                     dayName.appendChild(marker);
                 }
@@ -168,21 +168,21 @@
             const diff = (Date.parse(holiday.date + 'T12:00:00Z') - Date.parse(now.date + 'T12:00:00Z')) / 86400000;
             if (diff < 0 || diff >= 7) return;
 
-            document.querySelectorAll('.ohhol-week-table tr[data-day="' + dayKeyOfDate(holiday.date) + '"]').forEach(row => {
-                const cell = row.querySelector('.ohhol-day-hours');
+            document.querySelectorAll('.localhours-week-table tr[data-day="' + dayKeyOfDate(holiday.date) + '"]').forEach(row => {
+                const cell = row.querySelector('.localhours-day-hours');
                 if (!cell) return;
 
                 const regularText = cell.textContent.trim();
                 cell.replaceChildren();
-                row.classList.add('ohhol-has-holiday');
+                row.classList.add('localhours-has-holiday');
 
                 const holidayLine = document.createElement('div');
-                holidayLine.className = 'ohhol-holiday-line';
+                holidayLine.className = 'localhours-holiday-line';
                 appendHoursContent(holidayLine, holiday.status === 'closed' ? '' : (holiday.text || ''), holiday.note || '');
                 cell.appendChild(holidayLine);
 
                 const regularLine = document.createElement('div');
-                regularLine.className = 'ohhol-regular-line';
+                regularLine.className = 'localhours-regular-line';
                 regularLine.textContent = (i18n.regular || 'Regular:') + ' ' + regularText;
                 cell.appendChild(regularLine);
             });
@@ -190,7 +190,7 @@
     }
 
     function renderToday(now) {
-        document.querySelectorAll('[data-ohhol-today]').forEach(container => {
+        document.querySelectorAll('[data-localhours-today]').forEach(container => {
             const weekdays = data.weekdays || {};
             const dayName  = weekdays[now.dayKey] || now.dayKey;
             const holiday  = findHoliday(now.date);
@@ -207,19 +207,19 @@
             }
 
             // Keep the status badge, rebuild the rest.
-            const statusBadge = container.querySelector('[data-ohhol-status]');
+            const statusBadge = container.querySelector('[data-localhours-status]');
             container.replaceChildren();
 
             const dayEl = document.createElement('span');
-            dayEl.className = 'ohhol-today-day';
+            dayEl.className = 'localhours-today-day';
             dayEl.textContent = dayName + ':';
             container.appendChild(dayEl);
             container.appendChild(document.createTextNode(' '));
 
             const hoursEl = document.createElement('span');
-            hoursEl.className = 'ohhol-today-hours';
+            hoursEl.className = 'localhours-today-hours';
             if (!hoursText) {
-                hoursEl.classList.add('ohhol-closed');
+                hoursEl.classList.add('localhours-closed');
                 hoursEl.textContent = i18n.closed || 'Closed';
             } else {
                 hoursEl.textContent = hoursText;
@@ -229,7 +229,7 @@
             if (note) {
                 container.appendChild(document.createTextNode(' '));
                 const noteEl = document.createElement('span');
-                noteEl.className = 'ohhol-today-note';
+                noteEl.className = 'localhours-today-note';
                 noteEl.textContent = '(' + note + ')';
                 container.appendChild(noteEl);
             }
@@ -242,7 +242,7 @@
     }
 
     function renderHolidayLists(now) {
-        document.querySelectorAll('[data-ohhol-holidays]').forEach(container => {
+        document.querySelectorAll('[data-localhours-holidays]').forEach(container => {
             const daysWindow = parseInt(container.dataset.days || '30', 10);
             const limit      = parseInt(container.dataset.limit || '-1', 10);
             const maxDate    = addDays(now.date, daysWindow);
@@ -262,7 +262,7 @@
 
     function renderStatus(now) {
         const todayHoliday = findHoliday(now.date);
-        document.querySelectorAll('[data-ohhol-today-note]').forEach(el => {
+        document.querySelectorAll('[data-localhours-today-note]').forEach(el => {
             const note = todayHoliday && todayHoliday.note ? todayHoliday.note : '';
             el.textContent = note ? '(' + note + ')' : '';
             el.hidden = !note;
@@ -282,19 +282,19 @@
             text = isSoon ? (i18n.opensSoon || 'Opens soon') : (i18n.closedNow || 'Currently closed');
         }
 
-        document.querySelectorAll('[data-ohhol-status]').forEach(badge => {
+        document.querySelectorAll('[data-localhours-status]').forEach(badge => {
             // Only touch the live region when something changed (avoids repeated announcements).
             if (badge.textContent !== text) {
                 badge.textContent = text;
             }
-            badge.classList.toggle('ohhol-open', open);
-            badge.classList.toggle('ohhol-shut', !open);
-            badge.classList.toggle('ohhol-soon', isSoon);
+            badge.classList.toggle('localhours-open', open);
+            badge.classList.toggle('localhours-shut', !open);
+            badge.classList.toggle('localhours-soon', isSoon);
         });
 
         // [localhours_if_open] / [localhours_if_closed]
-        document.querySelectorAll('[data-ohhol-if]').forEach(el => {
-            el.hidden = (el.dataset.ohholIf === 'open') !== open;
+        document.querySelectorAll('[data-localhours-if]').forEach(el => {
+            el.hidden = (el.dataset.localhoursIf === 'open') !== open;
         });
     }
 

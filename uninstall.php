@@ -10,12 +10,12 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 /**
  * Delete the plugin's options on the current site.
  */
-function ohhol_uninstall_site(): void {
+function localhours_uninstall_site(): void {
     $options = [
-        'ohhol_hours',
-        'ohhol_holidays',
-        'ohhol_options',
-        'ohhol_design',
+        'localhours_hours',
+        'localhours_holidays',
+        'localhours_options',
+        'localhours_design',
     ];
     foreach ($options as $option) {
         delete_option($option);
@@ -23,11 +23,11 @@ function ohhol_uninstall_site(): void {
 }
 
 if (is_multisite()) {
-    foreach (get_sites(['fields' => 'ids', 'number' => 0]) as $ohhol_site_id) {
-        switch_to_blog($ohhol_site_id);
-        ohhol_uninstall_site();
+    foreach (get_sites(['fields' => 'ids', 'number' => 0]) as $localhours_site_id) {
+        switch_to_blog($localhours_site_id);
+        localhours_uninstall_site();
         restore_current_blog();
     }
 } else {
-    ohhol_uninstall_site();
+    localhours_uninstall_site();
 }

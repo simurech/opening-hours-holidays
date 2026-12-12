@@ -11,7 +11,7 @@
     const { __ } = wp.i18n;
     const ServerSideRender = wp.serverSideRender;
 
-    registerBlockType('ohhol/opening-hours', {
+    registerBlockType('localhours/opening-hours', {
         edit: function (props) {
             const { attributes: a, setAttributes } = props;
             const blockProps = useBlockProps();
@@ -92,12 +92,12 @@
                 el('div', blockProps,
                     el(Disabled, null,
                         el(ServerSideRender, {
-                            block: 'ohhol/opening-hours',
+                            block: 'localhours/opening-hours',
                             attributes: a,
                             // Colors/spacing are already applied by the editor wrapper.
                             skipBlockSupportAttributes: true,
                             EmptyResponsePlaceholder: function () {
-                                return el('p', { className: 'ohhol-block-empty' },
+                                return el('p', { className: 'localhours-block-empty' },
                                     __('No upcoming holidays or exceptions.', 'localhours-business-hours-local-seo-schema'));
                             }
                         })
