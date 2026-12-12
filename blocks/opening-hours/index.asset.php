@@ -9,5 +9,5 @@ if (!defined('ABSPATH')) {
 
 return [
     'dependencies' => ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-server-side-render'],
-    'version'      => '2.2.0',
+    'version'      => '3.0.0',
 ];

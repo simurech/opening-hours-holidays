@@ -16,11 +16,6 @@ function ohhol_uninstall_site(): void {
         'ohhol_holidays',
         'ohhol_options',
         'ohhol_design',
-        // Legacy options from the pre-2.0 "Öffnungszeiten" plugin.
-        'oz_oeffnungszeiten',
-        'oz_oeffnungszeiten_spezial',
-        'oz_oeffnungszeiten_optionen',
-        'oz_oeffnungszeiten_design',
     ];
     foreach ($options as $option) {
         delete_option($option);

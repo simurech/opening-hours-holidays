@@ -8,21 +8,16 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Shortcode tags handled by this plugin (incl. legacy aliases).
+ * Shortcode tags handled by this plugin.
  */
 function ohhol_get_shortcode_tags(): array {
     return [
-        'opening_hours'           => 'ohhol_shortcode_week',
-        'opening_hours_today'     => 'ohhol_shortcode_today',
-        'opening_hours_holidays'  => 'ohhol_shortcode_holidays',
-        'opening_hours_compact'   => 'ohhol_shortcode_compact',
-        // Legacy aliases so existing content keeps working.
-        'oeffnungszeiten'         => 'ohhol_shortcode_week',
-        'oeffnungszeiten_heute'   => 'ohhol_shortcode_today',
-        'oeffnungszeiten_spezial' => 'ohhol_shortcode_holidays',
-        'oeffnungszeiten_kompakt' => 'ohhol_shortcode_compact',
-        'opening_hours_if_open'   => 'ohhol_shortcode_if_open',
-        'opening_hours_if_closed' => 'ohhol_shortcode_if_closed',
+        'localhours'           => 'ohhol_shortcode_week',
+        'localhours_today'     => 'ohhol_shortcode_today',
+        'localhours_holidays'  => 'ohhol_shortcode_holidays',
+        'localhours_compact'   => 'ohhol_shortcode_compact',
+        'localhours_if_open'   => 'ohhol_shortcode_if_open',
+        'localhours_if_closed' => 'ohhol_shortcode_if_closed',
     ];
 }
 
@@ -254,7 +249,7 @@ function ohhol_render_title(string $title, string $tag): string {
 }
 
 /**
- * Shortcode: weekly overview [opening_hours]
+ * Shortcode: weekly overview [localhours]
  *
  * Renders the regular hours (cache-safe). The "today" marker and any
  * holiday overlay for the next 7 days are applied client-side.
@@ -263,7 +258,7 @@ function ohhol_shortcode_week($atts): string {
     $atts = shortcode_atts([
         'title'     => '',
         'title_tag' => 'h2',
-    ], $atts, 'opening_hours');
+    ], $atts, 'localhours');
 
     ohhol_enqueue_assets();
 
@@ -300,13 +295,13 @@ function ohhol_shortcode_week($atts): string {
 }
 
 /**
- * Shortcode: today [opening_hours_today]
+ * Shortcode: today [localhours_today]
  *
  * The visible content is built entirely client-side so full-page caching
  * never shows a stale day. A server-rendered fallback lives in <noscript>.
  */
 function ohhol_shortcode_today($atts): string {
-    $atts = shortcode_atts(['status' => null], $atts, 'opening_hours_today');
+    $atts = shortcode_atts(['status' => null], $atts, 'localhours_today');
     ohhol_enqueue_assets();
 
     $weekdays   = ohhol_get_weekdays();
@@ -384,7 +379,7 @@ function ohhol_format_date(string $date, string $format): string {
 }
 
 /**
- * Shortcode: upcoming holidays [opening_hours_holidays]
+ * Shortcode: upcoming holidays [localhours_holidays]
  *
  * PHP only filters out clearly past entries; the days window and limit are
  * applied client-side based on the visitor's real date (cache-safe).
@@ -395,13 +390,7 @@ function ohhol_shortcode_holidays($atts): string {
         'days'      => 30,
         'title'     => '',
         'title_tag' => 'h2',
-        // Legacy attribute name from the pre-2.0 plugin.
-        'tage'      => null,
-    ], $atts, 'opening_hours_holidays');
-
-    if ($atts['tage'] !== null) {
-        $atts['days'] = $atts['tage'];
-    }
+    ], $atts, 'localhours_holidays');
 
     $today    = ohhol_today();
     $horizon  = ohhol_add_days($today, max(400, (int) $atts['days'] + 31));
@@ -495,7 +484,7 @@ function ohhol_group_days_by_hours(array $hours, array $weekdays): array {
 }
 
 /**
- * Shortcode: compact overview [opening_hours_compact]
+ * Shortcode: compact overview [localhours_compact]
  *
  * For footers/sidebars. Groups days with identical hours. The status badge
  * and today's holiday note are rendered client-side (cache-safe).
@@ -505,7 +494,7 @@ function ohhol_shortcode_compact($atts): string {
         'status'    => null,
         'title'     => '',
         'title_tag' => 'h3',
-    ], $atts, 'opening_hours_compact');
+    ], $atts, 'localhours_compact');
 
     ohhol_enqueue_assets();
 
@@ -608,15 +597,15 @@ function ohhol_render_conditional($atts, $content, string $state, string $tag): 
 }
 
 /**
- * Shortcode: [opening_hours_if_open]…[/opening_hours_if_open]
+ * Shortcode: [localhours_if_open]…[/localhours_if_open]
  */
 function ohhol_shortcode_if_open($atts, $content = null): string {
-    return ohhol_render_conditional($atts, $content, 'open', 'opening_hours_if_open');
+    return ohhol_render_conditional($atts, $content, 'open', 'localhours_if_open');
 }
 
 /**
- * Shortcode: [opening_hours_if_closed]…[/opening_hours_if_closed]
+ * Shortcode: [localhours_if_closed]…[/localhours_if_closed]
  */
 function ohhol_shortcode_if_closed($atts, $content = null): string {
-    return ohhol_render_conditional($atts, $content, 'closed', 'opening_hours_if_closed');
+    return ohhol_render_conditional($atts, $content, 'closed', 'localhours_if_closed');
 }

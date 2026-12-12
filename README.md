@@ -32,7 +32,7 @@ Plugin page with features, screenshots and FAQ: **[pulacha-labs.ch](https://pula
 > The WordPress.org submission is on its way. Until then, download the ZIP from [Releases](https://github.com/simurech/localhours/releases/latest).
 
 > [!TIP]
-> **Formerly "Opening Hours & Holidays"** (up to 2.1.1) and "Öffnungszeiten Plugin" (1.x). Settings, shortcodes and the block are kept when you upgrade. Settings from version 1.x are migrated automatically, and the old German shortcodes keep working as aliases.
+> **Formerly "Opening Hours & Holidays"** (up to 2.1.1). Since 3.0.0 all shortcodes use the `localhours` prefix: replace `[opening_hours…]` with `[localhours…]`. The block and all settings are unchanged.
 
 ## Screenshots
 
@@ -79,14 +79,14 @@ Plugin page with features, screenshots and FAQ: **[pulacha-labs.ch](https://pula
 
 | Shortcode | Purpose | Attributes |
 |---|---|---|
-| `[opening_hours]` | Weekly table, today highlighted | `title`, `title_tag` |
-| `[opening_hours_today]` | Today's hours with optional status badge | – |
-| `[opening_hours_holidays]` | Upcoming holidays and exceptions | `days` (30), `limit`, `title`, `title_tag` |
-| `[opening_hours_compact]` | Compact list for footer/sidebar, identical days grouped | `status`, `title`, `title_tag` |
-| `[opening_hours_if_open]…[/opening_hours_if_open]` | Content only during business hours | `inline` |
-| `[opening_hours_if_closed]…[/opening_hours_if_closed]` | Content only outside business hours | `inline` |
+| `[localhours]` | Weekly table, today highlighted | `title`, `title_tag` |
+| `[localhours_today]` | Today's hours with optional status badge | – |
+| `[localhours_holidays]` | Upcoming holidays and exceptions | `days` (30), `limit`, `title`, `title_tag` |
+| `[localhours_compact]` | Compact list for footer/sidebar, identical days grouped | `status`, `title`, `title_tag` |
+| `[localhours_if_open]…[/localhours_if_open]` | Content only during business hours | `inline` |
+| `[localhours_if_closed]…[/localhours_if_closed]` | Content only outside business hours | `inline` |
 
-All views are also available as the **"Opening Hours"** block. Legacy aliases: `[oeffnungszeiten]`, `[oeffnungszeiten_heute]`, `[oeffnungszeiten_spezial]` (incl. the `tage` attribute), `[oeffnungszeiten_kompakt]`.
+All views are also available as the **"Opening Hours"** block.
 
 ## Requirements
 

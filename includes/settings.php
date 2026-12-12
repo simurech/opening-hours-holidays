@@ -545,7 +545,7 @@ function ohhol_settings_page() {
                             printf(
                                 /* translators: %s: shortcode name */
                                 esc_html__('Show whether the business is currently open in the %s shortcode', 'localhours-business-hours-local-seo-schema'),
-                                '<code>[opening_hours_today]</code>'
+                                '<code>[localhours_today]</code>'
                             );
                             ?>
                         </label>
@@ -731,7 +731,7 @@ function ohhol_settings_page() {
         <h2><?php esc_html_e('Shortcode reference', 'localhours-business-hours-local-seo-schema'); ?></h2>
         <div class="ohhol-doc-box">
             <h3><?php esc_html_e('Weekly overview', 'localhours-business-hours-local-seo-schema'); ?></h3>
-            <code class="ohhol-doc-code">[opening_hours]</code>
+            <code class="ohhol-doc-code">[localhours]</code>
             <p><?php esc_html_e('Shows a table with all weekdays and the regular opening hours. The current day is highlighted.', 'localhours-business-hours-local-seo-schema'); ?></p>
             <ul class="ohhol-doc-list">
                 <li><code>title="…"</code> – <?php esc_html_e('Optional title above the table', 'localhours-business-hours-local-seo-schema'); ?></li>
@@ -739,11 +739,11 @@ function ohhol_settings_page() {
             </ul>
 
             <h3><?php esc_html_e('Today', 'localhours-business-hours-local-seo-schema'); ?></h3>
-            <code class="ohhol-doc-code">[opening_hours_today]</code>
+            <code class="ohhol-doc-code">[localhours_today]</code>
             <p><?php esc_html_e('Shows only the current day. Holiday exceptions are applied automatically.', 'localhours-business-hours-local-seo-schema'); ?></p>
 
             <h3><?php esc_html_e('Holidays & exceptions', 'localhours-business-hours-local-seo-schema'); ?></h3>
-            <code class="ohhol-doc-code">[opening_hours_holidays]</code>
+            <code class="ohhol-doc-code">[localhours_holidays]</code>
             <p><?php esc_html_e('Shows upcoming holidays and exceptions.', 'localhours-business-hours-local-seo-schema'); ?></p>
             <ul class="ohhol-doc-list">
                 <li><code>days="30"</code> – <?php esc_html_e('Only entries up to X days in the future (default: 30)', 'localhours-business-hours-local-seo-schema'); ?></li>
@@ -753,7 +753,7 @@ function ohhol_settings_page() {
             </ul>
 
             <h3><?php esc_html_e('Compact overview (footer/sidebar)', 'localhours-business-hours-local-seo-schema'); ?></h3>
-            <code class="ohhol-doc-code">[opening_hours_compact]</code>
+            <code class="ohhol-doc-code">[localhours_compact]</code>
             <p><?php esc_html_e('Space-saving list. Consecutive days with identical hours are grouped automatically (e.g. "Monday – Friday").', 'localhours-business-hours-local-seo-schema'); ?></p>
             <ul class="ohhol-doc-list">
                 <li><code>status="1"</code> – <?php esc_html_e('Show the "Open now / Currently closed" badge', 'localhours-business-hours-local-seo-schema'); ?></li>
@@ -762,8 +762,8 @@ function ohhol_settings_page() {
             </ul>
 
             <h3><?php esc_html_e('Conditional content', 'localhours-business-hours-local-seo-schema'); ?></h3>
-            <code class="ohhol-doc-code">[opening_hours_if_open]…[/opening_hours_if_open]</code>
-            <code class="ohhol-doc-code">[opening_hours_if_closed]…[/opening_hours_if_closed]</code>
+            <code class="ohhol-doc-code">[localhours_if_open]…[/localhours_if_open]</code>
+            <code class="ohhol-doc-code">[localhours_if_closed]…[/localhours_if_closed]</code>
             <p><?php esc_html_e('Shows the enclosed content only while the business is open or closed, e.g. a "Call us now" button. Works with page caching.', 'localhours-business-hours-local-seo-schema'); ?></p>
             <ul class="ohhol-doc-list">
                 <li><code>inline="1"</code> – <?php esc_html_e('Render inline (span) instead of as a block (div)', 'localhours-business-hours-local-seo-schema'); ?></li>
@@ -771,10 +771,6 @@ function ohhol_settings_page() {
 
             <h3><?php esc_html_e('Block editor', 'localhours-business-hours-local-seo-schema'); ?></h3>
             <p><?php esc_html_e('All views are also available as the "Opening Hours" block, including a live preview in the editor.', 'localhours-business-hours-local-seo-schema'); ?></p>
-
-            <p class="description">
-                <?php esc_html_e('The legacy shortcodes [oeffnungszeiten], [oeffnungszeiten_heute], [oeffnungszeiten_spezial] and [oeffnungszeiten_kompakt] keep working as aliases.', 'localhours-business-hours-local-seo-schema'); ?>
-            </p>
         </div>
     </div>
     <?php

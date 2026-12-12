@@ -4,7 +4,7 @@ Tags: opening hours, business hours, local seo, schema, holidays
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 3.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,11 +31,11 @@ Copying opening hours into your theme's footer, then updating them by hand every
 
 **Shortcodes**
 
-* `[opening_hours]` — weekly table, today highlighted. Attributes: `title`, `title_tag`
-* `[opening_hours_today]` — today's hours with optional status badge
-* `[opening_hours_holidays]` — upcoming holidays/exceptions. Attributes: `days` (default 30), `limit`, `title`, `title_tag`
-* `[opening_hours_compact]` — compact list, consecutive days with identical hours are grouped. Attributes: `status`, `title`, `title_tag`
-* `[opening_hours_if_open]…[/opening_hours_if_open]` and `[opening_hours_if_closed]…[/opening_hours_if_closed]` — content shown only while open or closed. Attribute: `inline`
+* `[localhours]` — weekly table, today highlighted. Attributes: `title`, `title_tag`
+* `[localhours_today]` — today's hours with optional status badge
+* `[localhours_holidays]` — upcoming holidays/exceptions. Attributes: `days` (default 30), `limit`, `title`, `title_tag`
+* `[localhours_compact]` — compact list, consecutive days with identical hours are grouped. Attributes: `status`, `title`, `title_tag`
+* `[localhours_if_open]…[/localhours_if_open]` and `[localhours_if_closed]…[/localhours_if_closed]` — content shown only while open or closed. Attribute: `inline`
 
 All views are also available as the **Opening Hours** block.
 
@@ -77,7 +77,7 @@ Under "Opening Hours", download the CSV template, fill in column A (date, e.g. 2
 
 = Can I show a "Call us now" button only during opening hours? =
 
-Yes: `[opening_hours_if_open]Call us now: …[/opening_hours_if_open]`. The content is shown or hidden in the browser, so it also works with page caching.
+Yes: `[localhours_if_open]Call us now: …[/localhours_if_open]`. The content is shown or hidden in the browser, so it also works with page caching.
 
 = Another SEO plugin already outputs LocalBusiness data. What should I do? =
 
@@ -100,6 +100,10 @@ No, this plugin is free and self-contained. There are no paid upgrades or premiu
 5. The "Opening Hours" block with live preview and settings in the block editor
 
 == Changelog ==
+
+= 3.0.0 =
+* Changed: All shortcodes now use the `localhours` prefix to avoid conflicts with other plugins: `[localhours]`, `[localhours_today]`, `[localhours_holidays]`, `[localhours_compact]`, `[localhours_if_open]` and `[localhours_if_closed]`.
+* Removed: The previous shortcode names (`[opening_hours…]` and the German `[oeffnungszeiten…]` aliases), the legacy `tage` attribute and the settings migration from version 1.x.
 
 = 2.2.0 =
 * Changed: Renamed to "LocalHours – Business Hours & Local SEO Schema" (formerly "Opening Hours & Holidays"); new slug and text domain `localhours-business-hours-local-seo-schema`. Settings, shortcodes and the block are unchanged.
@@ -164,6 +168,9 @@ No, this plugin is free and self-contained. There are no paid upgrades or premiu
 * Today marker and status badge rendered via JavaScript (caching-compatible), business time zone used instead of the visitor's local time
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Shortcodes renamed: replace `[opening_hours…]` with `[localhours…]` (e.g. `[opening_hours_today]` becomes `[localhours_today]`). The block and all settings are unchanged.
 
 = 2.2.0 =
 New name and plugin folder. Settings, shortcodes and the block keep working; if you used the plugin under its old folder name, deactivate it and activate the new one.

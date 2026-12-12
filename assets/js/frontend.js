@@ -292,7 +292,7 @@
             badge.classList.toggle('ohhol-soon', isSoon);
         });
 
-        // [opening_hours_if_open] / [opening_hours_if_closed]
+        // [localhours_if_open] / [localhours_if_closed]
         document.querySelectorAll('[data-ohhol-if]').forEach(el => {
             el.hidden = (el.dataset.ohholIf === 'open') !== open;
         });

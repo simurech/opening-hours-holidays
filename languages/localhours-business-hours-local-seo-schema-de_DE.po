@@ -1,228 +1,242 @@
-# German translation for LocalHours.
-# Copyright (C) 2026 Pulacha Labs
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+"Language-Team: German\n"
+"Last-Translator: Pulacha Labs\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-12T12:13:19+00:00\n"
+"POT-Creation-Date: 2026-11-25T15:35:55+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: LocalHours 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/localhours-business-hours-local-seo-schema\n"
-"POT-Creation-Date: 2026-11-25T15:35:55+00:00\n"
-"PO-Revision-Date: 2026-07-08T12:00:00+00:00\n"
-"Last-Translator: Pulacha Labs\n"
-"Language-Team: German\n"
-"Language: de_DE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: localhours-business-hours-local-seo-schema\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: localhours-business-hours-local-seo-schema.php
+#: localhours-business-hours-local-seo-schema.php:3
 msgid "LocalHours – Business Hours & Local SEO Schema"
 msgstr "LocalHours – Öffnungszeiten & lokales SEO-Schema"
 
 #. Plugin URI of the plugin
-#: localhours-business-hours-local-seo-schema.php
-msgid "https://pulacha-labs.ch/plugins/localhours/"
+#: localhours-business-hours-local-seo-schema.php:4
+msgid "https://pulacha-labs.ch/en/plugins/localhours/"
 msgstr "https://pulacha-labs.ch/plugins/localhours/"
 
 #. Description of the plugin
-#: localhours-business-hours-local-seo-schema.php
+#: localhours-business-hours-local-seo-schema.php:5
 msgid "Manage regular opening hours and holiday exceptions, display them via shortcodes and add schema.org structured data for local SEO."
 msgstr "Verwalte reguläre Öffnungszeiten und Feiertags-Ausnahmen, zeige sie per Shortcode an und ergänze strukturierte schema.org-Daten für Local SEO."
 
 #. Author of the plugin
-#: localhours-business-hours-local-seo-schema.php
+#: localhours-business-hours-local-seo-schema.php:9
 msgid "Pulacha Labs"
 msgstr "Pulacha Labs"
 
 #. Author URI of the plugin
-#: localhours-business-hours-local-seo-schema.php
-msgid "https://pulacha-labs.ch/"
+#: localhours-business-hours-local-seo-schema.php:10
+msgid "https://pulacha-labs.ch/en/"
 msgstr "https://pulacha-labs.ch/"
 
 #: includes/csv.php:39
 msgid "Sorry, you are not allowed to do that."
 msgstr "Dafür fehlt die Berechtigung."
 
-#: includes/csv.php:92 includes/csv.php:309
+#: includes/csv.php:92
+#: includes/csv.php:338
 msgctxt "CSV status value"
 msgid "closed"
 msgstr "geschlossen"
 
-#: includes/csv.php:93 includes/csv.php:308
+#: includes/csv.php:93
+#: includes/csv.php:337
 msgctxt "CSV status value"
 msgid "modified"
 msgstr "geändert"
 
-#: includes/csv.php:94 includes/csv.php:314
+#: includes/csv.php:94
+#: includes/csv.php:343
 msgctxt "CSV yes value"
 msgid "yes"
 msgstr "ja"
 
-#: includes/csv.php:169
+#: includes/csv.php:162
 msgid "Too many rows (maximum 1000)"
 msgstr "Zu viele Zeilen (maximal 1000)"
 
-#: includes/csv.php:179
+#: includes/csv.php:172
 msgid "Invalid or missing date in column A"
 msgstr "Ungültiges oder fehlendes Datum in Spalte A"
 
-#: includes/csv.php:187
+#: includes/csv.php:180
 msgid "Invalid \"to\" date in column C"
 msgstr "Ungültiges „Bis“-Datum in Spalte C"
 
-#: includes/csv.php:191
+#: includes/csv.php:184
 msgid "The \"to\" date is before the start date"
 msgstr "Das „Bis“-Datum liegt vor dem Startdatum"
 
-#: includes/csv.php:201
+#: includes/csv.php:194
 msgid "More than 90 days in the past"
 msgstr "Mehr als 90 Tage in der Vergangenheit"
 
-#: includes/csv.php:208
+#: includes/csv.php:201
 msgid "Unknown status in column D (use \"closed\" or \"modified\")"
 msgstr "Unbekannter Status in Spalte D („geschlossen“ oder „geändert“ verwenden)"
 
-#: includes/csv.php:220
+#: includes/csv.php:213
 msgid "Status \"modified\" needs opening hours in columns E and F"
 msgstr "Status „geändert“ benötigt Öffnungszeiten in den Spalten E und F"
 
-#: includes/csv.php:277 includes/csv.php:292 includes/csv.php:430
+#: includes/csv.php:306
+#: includes/csv.php:321
+#: includes/csv.php:459
 msgid "Date"
 msgstr "Datum"
 
-#: includes/csv.php:277 includes/csv.php:293 includes/csv.php:431
+#: includes/csv.php:306
+#: includes/csv.php:322
+#: includes/csv.php:460
 msgctxt "CSV column"
 msgid "Title"
 msgstr "Bezeichnung"
 
-#: includes/csv.php:278
+#: includes/csv.php:307
 msgid "New Year's Day"
 msgstr "Neujahr"
 
-#: includes/csv.php:279
+#: includes/csv.php:308
 msgid "Christmas Day"
 msgstr "Weihnachten"
 
-#: includes/csv.php:280
+#: includes/csv.php:309
 msgid "Boxing Day"
 msgstr "Stephanstag"
 
-#: includes/csv.php:294
+#: includes/csv.php:323
 msgid "To"
 msgstr "Bis"
 
-#: includes/csv.php:295 includes/csv.php:432 includes/settings.php:517
+#: includes/csv.php:324
+#: includes/csv.php:461
+#: includes/settings.php:517
 msgid "Status"
 msgstr "Status"
 
-#: includes/csv.php:296
+#: includes/csv.php:325
 msgid "From 1"
 msgstr "Von 1"
 
-#: includes/csv.php:297
+#: includes/csv.php:326
 msgid "To 1"
 msgstr "Bis 1"
 
-#: includes/csv.php:298
+#: includes/csv.php:327
 msgid "From 2"
 msgstr "Von 2"
 
-#: includes/csv.php:299
+#: includes/csv.php:328
 msgid "To 2"
 msgstr "Bis 2"
 
-#: includes/csv.php:300 includes/csv.php:433 includes/settings.php:407
-#: includes/settings.php:516 localhours-business-hours-local-seo-schema.php:50
+#: includes/csv.php:329
+#: includes/csv.php:462
+#: includes/settings.php:407
+#: includes/settings.php:516
+#: localhours-business-hours-local-seo-schema.php:50
 msgid "Every year"
 msgstr "Jährlich"
 
-#: includes/csv.php:333
+#: includes/csv.php:362
 msgid "Please choose a CSV file to upload."
 msgstr "Bitte eine CSV-Datei zum Hochladen auswählen."
 
-#: includes/csv.php:335
+#: includes/csv.php:364
 msgid "The file is too large (maximum 1 MB)."
 msgstr "Die Datei ist zu gross (maximal 1 MB)."
 
-#: includes/csv.php:337
+#: includes/csv.php:366
 msgid "Please upload a .csv file."
 msgstr "Bitte eine .csv-Datei hochladen."
 
-#: includes/csv.php:344
+#: includes/csv.php:373
 msgid "The file does not contain any entries."
 msgstr "Die Datei enthält keine Einträge."
 
 #. translators: %d: number of imported entries
-#: includes/csv.php:388
+#: includes/csv.php:417
 #, php-format
 msgid "%d entry imported."
 msgid_plural "%d entries imported."
 msgstr[0] "%d Eintrag importiert."
 msgstr[1] "%d Einträge importiert."
 
-#: includes/csv.php:409
+#: includes/csv.php:438
 msgid "Import & export holidays (CSV)"
 msgstr "Feiertage importieren & exportieren (CSV)"
 
-#: includes/csv.php:416
+#: includes/csv.php:445
 msgid "Preview"
 msgstr "Vorschau"
 
 #. translators: 1: number of valid rows, 2: number of skipped rows
-#: includes/csv.php:421
+#: includes/csv.php:450
 #, php-format
 msgid "%1$d valid entries, %2$d skipped rows. Nothing has been saved yet."
 msgstr "%1$d gültige Einträge, %2$d übersprungene Zeilen. Es wurde noch nichts gespeichert."
 
-#: includes/csv.php:452 includes/settings.php:411 includes/shortcodes.php:173
-#: includes/shortcodes.php:290 includes/shortcodes.php:342
-#: includes/shortcodes.php:363 includes/shortcodes.php:453
-#: includes/shortcodes.php:543 localhours-business-hours-local-seo-schema.php:43
+#: includes/csv.php:481
+#: includes/settings.php:411
+#: includes/shortcodes.php:168
+#: includes/shortcodes.php:285
+#: includes/shortcodes.php:337
+#: includes/shortcodes.php:358
+#: includes/shortcodes.php:442
+#: includes/shortcodes.php:532
+#: localhours-business-hours-local-seo-schema.php:43
 msgid "Closed"
 msgstr "Geschlossen"
 
-#: includes/csv.php:455
+#: includes/csv.php:484
 msgid "Yes"
 msgstr "Ja"
 
 #. translators: 1: line number, 2: reason, 3: line content
-#: includes/csv.php:464
+#: includes/csv.php:493
 #, php-format
 msgid "Line %1$d skipped: %2$s – \"%3$s\""
 msgstr "Zeile %1$d übersprungen: %2$s – „%3$s“"
 
-#: includes/csv.php:481
+#: includes/csv.php:510
 msgid "Replace all existing entries (otherwise entries are added and entries with the same date are overwritten)"
 msgstr "Alle bestehenden Einträge ersetzen (sonst werden Einträge ergänzt und solche mit gleichem Datum überschrieben)"
 
-#: includes/csv.php:486
+#: includes/csv.php:515
 msgid "Import entries"
 msgstr "Einträge importieren"
 
-#: includes/csv.php:488
+#: includes/csv.php:517
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: includes/csv.php:493
+#: includes/csv.php:522
 msgid "Import many dates at once, e.g. public holidays from a spreadsheet. Column A: date (25.12.2026 or 2026-12-25), column B: title. Every row is imported as \"Closed\". The export contains all fields and can be imported again."
 msgstr "Viele Daten auf einmal importieren, z. B. Feiertage aus einer Tabelle. Spalte A: Datum (25.12.2026 oder 2026-12-25), Spalte B: Bezeichnung. Jede Zeile wird als „Geschlossen“ importiert. Der Export enthält alle Felder und kann wieder importiert werden."
 
-#: includes/csv.php:496
+#: includes/csv.php:525
 msgid "Download template"
 msgstr "Vorlage herunterladen"
 
-#: includes/csv.php:497
+#: includes/csv.php:526
 msgid "Export entries"
 msgstr "Einträge exportieren"
 
-#: includes/csv.php:503
+#: includes/csv.php:532
 msgid "CSV file"
 msgstr "CSV-Datei"
 
-#: includes/csv.php:505
+#: includes/csv.php:534
 msgid "Upload and preview"
 msgstr "Hochladen und Vorschau anzeigen"
 
@@ -324,7 +338,9 @@ msgstr "Behörde / Amt"
 msgid "%s is active and may already output LocalBusiness structured data. To avoid duplicate data for search engines, enable only one of them – or keep ours disabled and add your opening hours there."
 msgstr "%s ist aktiv und gibt möglicherweise bereits LocalBusiness-Strukturdaten aus. Um doppelte Daten für Suchmaschinen zu vermeiden, nur eine Ausgabe aktivieren – oder unsere deaktiviert lassen und die Öffnungszeiten dort pflegen."
 
-#: includes/settings.php:15 includes/settings.php:16 includes/settings.php:450
+#: includes/settings.php:15
+#: includes/settings.php:16
+#: includes/settings.php:450
 msgid "Opening Hours"
 msgstr "Öffnungszeiten"
 
@@ -364,23 +380,28 @@ msgstr "Einige Öffnungszeiten waren unvollständig oder begannen und endeten zu
 msgid "Some holiday entries were incomplete or too long (maximum one year) and have been adjusted. Please check your exceptions."
 msgstr "Einige Feiertags-/Ausnahme-Einträge waren unvollständig oder zu lang (maximal ein Jahr) und wurden angepasst. Bitte die Ausnahmen prüfen."
 
-#: includes/settings.php:402 localhours-business-hours-local-seo-schema.php:48
+#: includes/settings.php:402
+#: localhours-business-hours-local-seo-schema.php:48
 msgid "From"
 msgstr "Von"
 
-#: includes/settings.php:404 localhours-business-hours-local-seo-schema.php:49
+#: includes/settings.php:404
+#: localhours-business-hours-local-seo-schema.php:49
 msgid "To (optional)"
 msgstr "Bis (optional)"
 
-#: includes/settings.php:412 localhours-business-hours-local-seo-schema.php:44
+#: includes/settings.php:412
+#: localhours-business-hours-local-seo-schema.php:44
 msgid "Modified hours"
 msgstr "Geänderte Zeiten"
 
-#: includes/settings.php:425 localhours-business-hours-local-seo-schema.php:45
+#: includes/settings.php:425
+#: localhours-business-hours-local-seo-schema.php:45
 msgid "e.g. Public holiday"
 msgstr "z. B. Feiertag"
 
-#: includes/settings.php:428 localhours-business-hours-local-seo-schema.php:46
+#: includes/settings.php:428
+#: localhours-business-hours-local-seo-schema.php:46
 msgid "Remove entry"
 msgstr "Eintrag entfernen"
 
@@ -412,7 +433,8 @@ msgstr "Zeitfenster 2 (z. B. Nachmittag)"
 msgid "Leave empty if there is no break"
 msgstr "Leer lassen, falls keine Pause"
 
-#: includes/settings.php:509 includes/settings.php:745
+#: includes/settings.php:509
+#: includes/settings.php:745
 #: blocks/opening-hours/index.js:27
 msgid "Holidays & exceptions"
 msgstr "Feiertage & Ausnahmen"
@@ -441,7 +463,8 @@ msgstr "Eintrag hinzufügen"
 msgid "Options"
 msgstr "Optionen"
 
-#: includes/settings.php:537 blocks/opening-hours/index.js:58
+#: includes/settings.php:537
+#: blocks/opening-hours/index.js:58
 msgid "Show \"Open now\" status"
 msgstr "\"Jetzt geöffnet\"-Status anzeigen"
 
@@ -591,15 +614,18 @@ msgstr "Textfarbe für \"Geschlossen\""
 msgid "\"Open now\" badge"
 msgstr "Badge \"Jetzt geöffnet\""
 
-#: includes/settings.php:693 includes/settings.php:709
+#: includes/settings.php:693
+#: includes/settings.php:709
 msgid "Background"
 msgstr "Hintergrund"
 
-#: includes/settings.php:697 includes/settings.php:713
+#: includes/settings.php:697
+#: includes/settings.php:713
 msgid "Text"
 msgstr "Text"
 
-#: includes/settings.php:701 includes/settings.php:717
+#: includes/settings.php:701
+#: includes/settings.php:717
 msgid "Dot"
 msgstr "Punkt"
 
@@ -615,7 +641,8 @@ msgstr "Einstellungen speichern"
 msgid "Shortcode reference"
 msgstr "Shortcode-Anleitung"
 
-#: includes/settings.php:733 blocks/opening-hours/index.js:25
+#: includes/settings.php:733
+#: blocks/opening-hours/index.js:25
 msgid "Weekly overview"
 msgstr "Wochenübersicht"
 
@@ -627,11 +654,13 @@ msgstr "Zeigt eine Tabelle mit allen Wochentagen und den regulären Öffnungszei
 msgid "Optional title above the table"
 msgstr "Optionaler Titel über der Tabelle"
 
-#: includes/settings.php:738 includes/settings.php:752
+#: includes/settings.php:738
+#: includes/settings.php:752
 msgid "HTML tag for the title (default: h2)"
 msgstr "HTML-Tag für den Titel (Standard: h2)"
 
-#: includes/settings.php:741 includes/shortcodes.php:176
+#: includes/settings.php:741
+#: includes/shortcodes.php:171
 #: blocks/opening-hours/index.js:26
 msgid "Today"
 msgstr "Heute"
@@ -656,7 +685,8 @@ msgstr "Maximale Anzahl Einträge (optional)"
 msgid "Optional title (only shown if there are entries)"
 msgstr "Optionaler Titel (nur sichtbar, wenn Einträge vorhanden sind)"
 
-#: includes/settings.php:755 blocks/opening-hours/index.js:28
+#: includes/settings.php:755
+#: blocks/opening-hours/index.js:28
 msgid "Compact overview (footer/sidebar)"
 msgstr "Kompakte Übersicht (Footer/Sidebar)"
 
@@ -696,42 +726,42 @@ msgstr "Block-Editor"
 msgid "All views are also available as the \"Opening Hours\" block, including a live preview in the editor."
 msgstr "Alle Ansichten gibt es auch als Block „Opening Hours“, inklusive Live-Vorschau im Editor."
 
-#: includes/settings.php:776
-msgid "The legacy shortcodes [oeffnungszeiten], [oeffnungszeiten_heute], [oeffnungszeiten_spezial] and [oeffnungszeiten_kompakt] keep working as aliases."
-msgstr "Die bisherigen Shortcodes [oeffnungszeiten], [oeffnungszeiten_heute], [oeffnungszeiten_spezial] und [oeffnungszeiten_kompakt] funktionieren weiterhin als Aliase."
-
-#: includes/shortcodes.php:171 includes/shortcodes.php:571
+#: includes/shortcodes.php:166
+#: includes/shortcodes.php:560
 msgid "Closes soon"
 msgstr "Schliesst bald"
 
-#: includes/shortcodes.php:172 includes/shortcodes.php:576
+#: includes/shortcodes.php:167
+#: includes/shortcodes.php:565
 msgid "Opens soon"
 msgstr "Öffnet bald"
 
-#: includes/shortcodes.php:174 includes/shortcodes.php:572
+#: includes/shortcodes.php:169
+#: includes/shortcodes.php:561
 msgid "Open now"
 msgstr "Jetzt geöffnet"
 
-#: includes/shortcodes.php:175 includes/shortcodes.php:577
+#: includes/shortcodes.php:170
+#: includes/shortcodes.php:566
 msgid "Currently closed"
 msgstr "Aktuell geschlossen"
 
 #. translators: prefix shown before the regular hours when a holiday exception applies
-#: includes/shortcodes.php:178
+#: includes/shortcodes.php:173
 msgid "Regular:"
 msgstr "Regulär:"
 
-#: includes/shortcodes.php:278
+#: includes/shortcodes.php:273
 msgid "Weekly opening hours"
 msgstr "Wöchentliche Öffnungszeiten"
 
 #. translators: date format for holiday entries, see https://www.php.net/manual/datetime.format.php
-#: includes/shortcodes.php:417
+#: includes/shortcodes.php:406
 msgctxt "holiday date format"
 msgid "l, F j, Y"
 msgstr "l, j. F Y"
 
-#: includes/shortcodes.php:430
+#: includes/shortcodes.php:419
 msgid "Upcoming holidays and exceptions"
 msgstr "Kommende Feiertage und Ausnahmen"
 
